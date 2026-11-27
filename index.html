@@ -1,18 +1,48 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nom du festival</title>
+  <title>Raccoon City Nights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <header>
-    <h1>Nom du festival</h1>
+    <img class="logo" src="img/umbrella-corporation.jpg" alt="Logo de l'Umbrella Corporation">
+    <p class="entete">Umbrella Corporation, note interne</p>
+    <h1>Raccoon City Nights</h1>
+    <p class="intro">Le festival Resident Evil : projections, jeux et rencontres autour de l'univers de la saga.</p>
   </header>
 
   <main>
     <h2>Programme</h2>
+
+    <div id="filtres" class="filtres">
+      <button data-jour="tout" aria-pressed="true">Tout voir</button>
+      <button data-jour="vendredi" aria-pressed="false">Vendredi</button>
+      <button data-jour="samedi" aria-pressed="false">Samedi</button>
+      <button data-jour="dimanche" aria-pressed="false">Dimanche</button>
+    </div>
+    <div class="outils">
+      <label for="recherche">Rechercher un événement</label>
+      <input type="search" id="recherche">
+
+      <label for="tri">Trier</label>
+      <select id="tri">
+        <option value="programme">Ordre du programme</option>
+        <option value="nom">Par nom</option>
+        <option value="heure">Par heure</option>
+        <option value="duree">Par durée</option>
+      </select>
+    </div>
+
+    <p id="compteur" aria-live="polite"></p>
     <ul id="programme"></ul>
   </main>
 
@@ -20,4 +50,5 @@
   <script src="data/evenements.js"></script>
   <script src="js/main.js"></script>
 </body>
+
 </html>
